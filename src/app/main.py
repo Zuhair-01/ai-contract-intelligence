@@ -43,6 +43,52 @@ os.environ["PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION"] = "python"
 # Define persistent directory for ChromaDB
 PERSIST_DIRECTORY = os.path.join("data", "vectors")
 
+MASCOT_COLORS = ("#2dd4bf", "#10b981", "#34d399")
+
+
+def render_header(title: str, subtitle: str, colors=MASCOT_COLORS) -> None:
+    """Render the shared tri-prong 'axis' mark (same mascot as the README banner and
+    the other project dashboards) as an animated, self-contained SVG header, plus a
+    small fade-in on the page body so the app doesn't just snap into view."""
+    c1, c2, c3 = colors
+    st.markdown(
+        f"""
+        <style>
+          @keyframes axis-float {{
+            0%, 100% {{ transform: translateY(0) rotate(0deg); }}
+            50% {{ transform: translateY(-3px) rotate(4deg); }}
+          }}
+          @keyframes aci-fade-in {{
+            from {{ opacity: 0; transform: translateY(6px); }}
+            to {{ opacity: 1; transform: translateY(0); }}
+          }}
+          @media (prefers-reduced-motion: reduce) {{
+            .axis-mark, .aci-fade-in {{ animation: none !important; }}
+          }}
+          .aci-header {{ display: flex; align-items: center; gap: 14px; margin-bottom: 4px; }}
+          .axis-mark {{ animation: axis-float 4s ease-in-out infinite; transform-origin: center; }}
+          .aci-title {{ font-size: 1.5rem; font-weight: 700; margin: 0; line-height: 1.15; }}
+          .aci-subtitle {{ font-size: 0.85rem; color: {c1}; opacity: 0.85; margin: 2px 0 0; }}
+          .main .block-container {{ animation: aci-fade-in 0.4s ease-out; }}
+        </style>
+        <div class="aci-header">
+          <svg class="axis-mark" width="40" height="40" viewBox="-40 -40 80 80" role="img" aria-label="Axis mark">
+            <g transform="rotate(0)"><path d="M0,-32 L4,-2 L-4,-2 Z" fill="{c1}"/></g>
+            <g transform="rotate(120)"><path d="M0,-32 L4,-2 L-4,-2 Z" fill="{c2}"/></g>
+            <g transform="rotate(240)"><path d="M0,-32 L4,-2 L-4,-2 Z" fill="{c3}"/></g>
+            <circle r="6.5" fill="#0a1614"/>
+            <circle r="6.5" fill="none" stroke="{c1}" stroke-width="1" opacity="0.5"/>
+          </svg>
+          <div>
+            <p class="aci-title">{title}</p>
+            <p class="aci-subtitle">{subtitle}</p>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
+
+
 # Streamlit page configuration
 st.set_page_config(
     page_title="AI Contract Intelligence",
@@ -474,7 +520,7 @@ def main() -> None:
     """
     Main function to run the Streamlit application.
     """
-    st.subheader("📑 AI Contract Intelligence", divider="gray", anchor=False)
+    render_header("AI Contract Intelligence", "Local-LLM extraction that admits what it doesn't know")
     st.info(AI_SAFETY_NOTICE, icon="⚠️")
 
     # Get available models
