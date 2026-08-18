@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/banner.svg" alt="AI Contract Intelligence" width="100%"></p>
+
 # AI Contract Intelligence
 
 **Local, Ollama-powered contract extraction, risk flagging, and natural-language search over PDF contracts. No paid API keys, no data leaves the machine.**
