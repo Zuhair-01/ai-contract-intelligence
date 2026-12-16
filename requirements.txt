@@ -3,7 +3,7 @@ fpdf2>=2.8.0
 streamlit==1.40.0
 pdfplumber>=0.11.8
 pdfminer.six==20251107
-langchain==1.0.0
+langchain==1.3.9
 langchain-core>=1.0.0
 langchain-ollama==1.0.1
 langchain_community>=0.4.1
